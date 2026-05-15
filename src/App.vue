@@ -1,26 +1,28 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <div id="app">
+    <div class="arcade-cabinet">
+      <JumpGame />
+      <Leaderboard />
+    </div>
+  </div>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import JumpGame from "./components/jumpGame.vue";
+// FIX: Points directly to the correct components subfolder layout
+import Leaderboard from "./components/Leaderboard.vue"; 
 
 export default {
-  name: 'App',
+  name: "App",
   components: {
-    HelloWorld
+    JumpGame,
+    Leaderboard
   }
-}
+};
 </script>
 
 <style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
-}
+body { margin: 0; padding: 0; background-color: #fafafa; }
+#app { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+.arcade-cabinet { display: flex; flex-direction: column; align-items: center; }
 </style>
